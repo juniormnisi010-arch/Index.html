@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshField Grounds — Garden Cleaning & Maintenance</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display for classic editorial headings & Inter for clean readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+    <!-- Custom Tailwind Brand Palette Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            DEFAULT: '#1b3320',
+                            dark: '#122416',
+                            light: '#27472d'
+                        },
+                        leafy: {
+                            DEFAULT: '#4c8c4a',
+                            light: '#64a862',
+                            pale: '#e5efe4'
+                        },
+                        cream: {
+                            DEFAULT: '#f6f5ee',
+                            dark: '#ebe8dc'
+                        },
+                        gold: {
+                            DEFAULT: '#c5a849',
+                            light: '#d8be66',
+                            dark: '#a88d36'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle botanical pattern overlay for hero depth */
+        .hero-pattern {
+            background-color: #1b3320;
+            background-image: radial-gradient(circle at 80% 20%, rgba(76, 140, 74, 0.25) 0%, transparent 50%),
+                              radial-gradient(circle at 15% 85%, rgba(197, 168, 73, 0.14) 0%, transparent 45%);
+        }
+
+        /* Custom checkbox accent styling */
+        input[type="checkbox"]:checked {
+            background-color: #4c8c4a;
+            border-color: #4c8c4a;
+        }
+    </style>
+</head>
+<body class="bg-cream text-forest font-sans antialiased selection:bg-leafy selection:text-white overflow-x-hidden">
+
+    <!-- =====================================================================
+         1. STICKY NAVIGATION BAR
+    ====================================================================== -->
+    <header class="sticky top-0 z-50 bg-forest/95 backdrop-blur-md border-b border-gold/25 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo & Name -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-leafy/20 border border-gold/40 flex items-center justify-center group-hover:bg-leafy/30 transition">
+                        <!-- Custom Leaf Pair SVG matching flyer -->
+                        <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-cream block leading-none">
+                            FreshField Grounds
+                        </span>
+                        <span class="text-[11px] uppercase tracking-widest text-gold font-medium hidden sm:block mt-0.5">
+                            Garden Cleaning &amp; Maintenance
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#services" class="text-cream/90 hover:text-gold text-sm font-medium transition py-2">Services</a>
+                    <a href="#why-us" class="text-cream/90 hover:text-gold text-sm font-medium transition py-2">Why Us</a>
+                    <a href="#quote" class="text-cream/90 hover:text-gold text-sm font-medium transition py-2">Book a Quote</a>
+                </nav>
+
+                <!-- Direct WhatsApp / Call CTA & Mobile Menu Toggle -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="https://wa.me/27671950444?text=Hi%20FreshField%20Grounds!%20I%27d%20like%20to%20enquire%20about%20garden%20cleaning%20%26%20maintenance."
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-leafy hover:bg-leafy-light text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl shadow-md hover:shadow-lg transition transform active:scale-95">
+                        <!-- WhatsApp SVG Icon -->
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                        </svg>
+                        <span>067 195 0444</span>
+                    </a>
+
+                    <!-- Mobile Hamburger Button -->
+                    <button id="mobile-menu-btn"
+                            type="button"
+                            aria-label="Toggle Navigation"
+                            aria-expanded="false"
+                            class="md:hidden p-2.5 rounded-xl text-cream hover:bg-forest-light border border-gold/25 focus:outline-none">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-forest-dark border-t border-gold/20 px-4 pt-3 pb-5 space-y-2">
+            <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-cream hover:bg-forest-light hover:text-gold font-medium transition">Services</a>
+            <a href="#why-us" class="mobile-nav-link block px-4 py-3 rounded-xl text-cream hover:bg-forest-light hover:text-gold font-medium transition">Why Us</a>
+            <a href="#quote" class="mobile-nav-link block px-4 py-3 rounded-xl text-cream hover:bg-forest-light hover:text-gold font-medium transition">Book a Quote</a>
+            <a href="tel:0671950444" class="block px-4 py-3 rounded-xl bg-gold/15 text-gold font-semibold text-center border border-gold/30">
+                Call Directly: 067 195 0444
+            </a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. HERO SECTION
+    ====================================================================== -->
+    <section class="relative hero-pattern text-cream pt-12 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32 overflow-hidden">
+        <!-- Decorative Gold & Leafy Accent Blurs -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Column: Copy & Primary CTAs -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <!-- Community Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-light/80 border border-gold/40 text-gold text-xs sm:text-sm font-semibold tracking-wide mb-6 shadow-sm">
+                        <svg class="w-4 h-4 text-leafy-light" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        <span>Servicing Local Communities Since 2027</span>
+                    </div>
+
+                    <!-- Main Headline -->
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-cream leading-[1.12] mb-5">
+                        FreshField Grounds <span class="block text-gold mt-2 text-2xl sm:text-3xl lg:text-4xl font-bold">— Garden Cleaning &amp; Maintenance</span>
+                    </h1>
+
+                    <!-- Divider with Leaf Motif (inspired by flyer) -->
+                    <div class="flex items-center justify-center lg:justify-start gap-3 my-6">
+                        <span class="h-[1px] w-16 bg-gold/50"></span>
+                        <svg class="w-6 h-6 text-leafy-light" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+                        </svg>
+                        <span class="h-[1px] w-16 bg-gold/50"></span>
+                    </div>
+
+                    <!-- Tagline -->
+                    <p class="font-serif italic text-xl sm:text-2xl text-gold-light mb-4">
+                        "We Bring Your Garden Back to Life!"
+                    </p>
+
+                    <p class="text-cream/85 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        From overgrown lawns and fallen leaves to crisp hedge trimming and full yard debris clearance — we keep your outdoor space spotless, healthy, and welcoming all year round.
+                    </p>
+
+                    <!-- Two Primary CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-4">
+                        <a href="#quote"
+                           class="inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-gold-light text-forest font-bold text-base px-7 py-4 rounded-2xl shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5">
+                            <span>Get a Free Quote</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+
+                        <a href="https://wa.me/27671950444?text=Hello%20FreshField%20Grounds!%20I%20would%20like%20to%20get%20a%20free%20quote%20for%20my%20garden."
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2.5 bg-leafy hover:bg-leafy-light text-white font-bold text-base px-7 py-4 rounded-2xl shadow-lg hover:shadow-xl border border-white/15 transition transform hover:-translate-y-0.5">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                            </svg>
+                            <span>WhatsApp Us</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Visual Service Highlight Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-cream text-forest rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-gold/40 relative">
+                        <div class="flex items-center justify-between border-b border-forest/10 pb-4 mb-5">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-leafy">Fast Local Response</span>
+                                <h2 class="font-serif text-2xl font-bold text-forest">Book Your Clean Today!</h2>
+                            </div>
+                            <span class="bg-gold/25 text-forest font-bold text-xs px-3 py-1.5 rounded-full border border-gold/50">
+                                FREE QUOTES
+                            </span>
+                        </div>
+
+                        <!-- Quick Service Checklist Preview -->
+                        <ul class="space-y-3 mb-6 text-sm sm:text-base font-medium text-forest/90">
+                            <li class="flex items-center gap-3">
+                                <span class="w-6 h-6 rounded-full bg-leafy/15 text-leafy flex items-center justify-center shrink-0">✓</span>
+                                <span>Once-off Garden Cleanups &amp; Overgrowth</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-6 h-6 rounded-full bg-leafy/15 text-leafy flex items-center justify-center shrink-0">✓</span>
+                                <span>Scheduled Lawn Mowing &amp; Edge Trimming</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-6 h-6 rounded-full bg-leafy/15 text-leafy flex items-center justify-center shrink-0">✓</span>
+                                <span>Full Green Waste &amp; Debris Removal</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-6 h-6 rounded-full bg-leafy/15 text-leafy flex items-center justify-center shrink-0">✓</span>
+                                <span>Pet-Friendly &amp; Neat Workmanship</span>
+                            </li>
+                        </ul>
+
+                        <!-- Direct Phone Callout Box -->
+                        <div class="bg-forest text-cream rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <div class="text-center sm:text-left">
+                                <p class="text-xs uppercase tracking-wider text-gold font-semibold">Call or WhatsApp Now</p>
+                                <a href="tel:0671950444" class="text-2xl font-extrabold tracking-tight hover:text-gold transition">
+                                    067 195 0444
+                                </a>
+                            </div>
+                            <a href="#quote" class="w-full sm:w-auto text-center bg-leafy hover:bg-leafy-light text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+                                Request Online →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Organic Wave Bottom Divider (Echoes the curved green/gold wave on the flyer) -->
+        <div class="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
+            <svg class="relative block w-full h-10 sm:h-16" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,40 C320,120 750,0 1200,70 L1200,120 L0,120 Z" fill="#c5a849" opacity="0.85"></path>
+                <path d="M0,58 C340,125 760,15 1200,82 L1200,120 L0,120 Z" fill="#f6f5ee"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. OUR SERVICES GRID (All 6 Flyer Services with Custom SVG Icons)
+    ====================================================================== -->
+    <section id="services" class="py-16 sm:py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-leafy bg-leafy-pale px-3.5 py-1.5 rounded-full mb-3">
+                    Complete Outdoor Care
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest mb-4">
+                    Our Services
+                </h2>
+                <p class="text-forest/75 text-base sm:text-lg">
+                    Whether your yard needs a seasonal leaf blitz or regular weekly maintenance, our team brings the right tools and care to every corner of your garden.
+                </p>
+            </div>
+
+            <!-- 6-Card Services Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+
+                <!-- Service 1: Leaf Raking & Removal -->
+                <div class="bg-white rounded-3xl p-7 shadow-md hover:shadow-xl border border-forest/10 hover:border-leafy/50 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-leafy-pale text-forest group-hover:bg-forest group-hover:text-gold flex items-center justify-center mb-6 transition">
+                            <!-- Custom SVG: Leaf & Rake -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-5 5m5-5l5 5m-5-5l-2.5 5m2.5-5l2.5 5"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M18 6c-2.5 0-4.5 1.5-4.5 4 2.5 0 4.5-1.5 4.5-4z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-forest mb-2.5">Leaf Raking &amp; Removal</h3>
+                        <p class="text-forest/75 text-sm leading-relaxed mb-5">
+                            Thorough raking, blowing, and bagging of fallen leaves from lawns, pathways, gutters, and flower beds to prevent lawn suffocation and keep your property immaculate.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Leaf Raking & Removal')"
+                            class="inline-flex items-center gap-1.5 text-sm font-semibold text-leafy hover:text-forest transition self-start">
+                        <span>Include in quote</span>
+                        <span>→</span>
+                    </button>
+                </div>
+
+                <!-- Service 2: Lawn Mowing & Edging -->
+                <div class="bg-white rounded-3xl p-7 shadow-md hover:shadow-xl border border-forest/10 hover:border-leafy/50 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-leafy-pale text-forest group-hover:bg-forest group-hover:text-gold flex items-center justify-center mb-6 transition">
+                            <!-- Custom SVG: Shears / Trimming Blades -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="6" cy="6" r="3"/>
+                                <circle cx="6" cy="18" r="3"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-forest mb-2.5">Lawn Mowing &amp; Edging</h3>
+                        <p class="text-forest/75 text-sm leading-relaxed mb-5">
+                            Even, healthy grass cutting paired with razor-sharp edging along driveways, walkways, and garden borders for a manicured, bowling-green finish.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Lawn Mowing & Edging')"
+                            class="inline-flex items-center gap-1.5 text-sm font-semibold text-leafy hover:text-forest transition self-start">
+                        <span>Include in quote</span>
+                        <span>→</span>
+                    </button>
+                </div>
+
+                <!-- Service 3: Weeding & Garden Bed Care -->
+                <div class="bg-white rounded-3xl p-7 shadow-md hover:shadow-xl border border-forest/10 hover:border-leafy/50 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-leafy-pale text-forest group-hover:bg-forest group-hover:text-gold flex items-center justify-center mb-6 transition">
+                            <!-- Custom SVG: Sprout / Plant Bed -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 20V10m0 0c0-4-3-6-7-6 0 4 3 6 7 6zm0 0c0-4 3-6 7-6 0 4-3 6-7 6z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 20h16"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-forest mb-2.5">Weeding &amp; Garden Bed Care</h3>
+                        <p class="text-forest/75 text-sm leading-relaxed mb-5">
+                            Hand-weeding from the root, soil turning, and neatening of flower and shrub beds so your plants have room to breathe, absorb nutrients, and thrive.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Weeding & Garden Bed Care')"
+                            class="inline-flex items-center gap-1.5 text-sm font-semibold text-leafy hover:text-forest transition self-start">
+                        <span>Include in quote</span>
+                        <span>→</span>
+                    </button>
+                </div>
+
+                <!-- Service 4: Hedge Trimming & Pruning -->
+                <div class="bg-white rounded-3xl p-7 shadow-md hover:shadow-xl border border-forest/10 hover:border-leafy/50 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-leafy-pale text-forest group-hover:bg-forest group-hover:text-gold flex items-center justify-center mb-6 transition">
+                            <!-- Custom SVG: Shrub / Tree Crown -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-6m0 0c-3.5 0-6-2.2-6-5.2 0-1.5.7-2.8 1.8-3.7C8.4 4.3 10.1 3 12 3s3.6 1.3 4.2 3.1c1.1.9 1.8 2.2 1.8 3.7 0 3-2.5 5.2-6 5.2z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-forest mb-2.5">Hedge Trimming &amp; Pruning</h3>
+                        <p class="text-forest/75 text-sm leading-relaxed mb-5">
+                            Precision shaping of hedges, boundary shrubs, and ornamental bushes, plus safe pruning of dead or overhanging branches to boost healthy growth and curb appeal.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Hedge Trimming & Pruning')"
+                            class="inline-flex items-center gap-1.5 text-sm font-semibold text-leafy hover:text-forest transition self-start">
+                        <span>Include in quote</span>
+                        <span>→</span>
+                    </button>
+                </div>
+
+                <!-- Service 5: Green Waste Disposal -->
+                <div class="bg-white rounded-3xl p-7 shadow-md hover:shadow-xl border border-forest/10 hover:border-leafy/50 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-leafy-pale text-forest group-hover:bg-forest group-hover:text-gold flex items-center justify-center mb-6 transition">
+                            <!-- Custom SVG: Eco Disposal Bin -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6m4-6v6M5 7l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-forest mb-2.5">Green Waste Disposal</h3>
+                        <p class="text-forest/75 text-sm leading-relaxed mb-5">
+                            No piles of bags left on your pavement! We load and responsibly dispose of all grass clippings, branches, leaves, and organic garden refuse after every job.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Green Waste Disposal')"
+                            class="inline-flex items-center gap-1.5 text-sm font-semibold text-leafy hover:text-forest transition self-start">
+                        <span>Include in quote</span>
+                        <span>→</span>
+                    </button>
+                </div>
+
+                <!-- Service 6: Yard Debris Clearance -->
+                <div class="bg-white rounded-3xl p-7 shadow-md hover:shadow-xl border border-forest/10 hover:border-leafy/50 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-leafy-pale text-forest group-hover:bg-forest group-hover:text-gold flex items-center justify-center mb-6 transition">
+                            <!-- Custom SVG: Clean Property / Home Yard -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V19a1 1 0 001 1h12a1 1 0 001-1V9.5"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20v-6h6v6"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-forest mb-2.5">Yard Debris Clearance</h3>
+                        <p class="text-forest/75 text-sm leading-relaxed mb-5">
+                            Full-scale cleanup for neglected yards, storm-scattered twigs, unwanted clutter, and pre-move-in or seasonal property refreshes.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Yard Debris Clearance')"
+                            class="inline-flex items-center gap-1.5 text-sm font-semibold text-leafy hover:text-forest transition self-start">
+                        <span>Include in quote</span>
+                        <span>→</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. WHY CHOOSE FRESHFIELD GROUNDS (Reliable | Professional | Affordable)
+    ====================================================================== -->
+    <section id="why-us" class="py-16 sm:py-24 bg-forest text-cream relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold bg-forest-light px-4 py-1.5 rounded-full border border-gold/30 mb-3">
+                    The FreshField Promise
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-cream mb-4">
+                    Why Choose FreshField Grounds
+                </h2>
+                <p class="text-cream/80 text-base sm:text-lg">
+                    We treat every garden like our own — combining dependable scheduling, respectful care, and honest pricing for local homeowners and businesses.
+                </p>
+            </div>
+
+            <!-- Three Core Pillars -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-12">
+                <!-- Pillar 1: Reliable -->
+                <div class="bg-forest-light/70 border border-gold/25 rounded-3xl p-8 text-center hover:border-gold/60 transition">
+                    <div class="w-16 h-16 rounded-2xl bg-gold/15 text-gold flex items-center justify-center mx-auto mb-5">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gold mb-3">Reliable</h3>
+                    <p class="text-cream/85 text-sm sm:text-base leading-relaxed">
+                        We show up on time, communicate clearly via WhatsApp or phone, and finish every cleanup thoroughly without cutting corners.
+                    </p>
+                </div>
+
+                <!-- Pillar 2: Professional -->
+                <div class="bg-forest-light/70 border border-gold/25 rounded-3xl p-8 text-center hover:border-gold/60 transition">
+                    <div class="w-16 h-16 rounded-2xl bg-gold/15 text-gold flex items-center justify-center mx-auto mb-5">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gold mb-3">Professional</h3>
+                    <p class="text-cream/85 text-sm sm:text-base leading-relaxed">
+                        Equipped with commercial-grade blowers, mowers, and trimmers — leaving paved areas swept, gates closed, and pets safe.
+                    </p>
+                </div>
+
+                <!-- Pillar 3: Affordable -->
+                <div class="bg-forest-light/70 border border-gold/25 rounded-3xl p-8 text-center hover:border-gold/60 transition">
+                    <div class="w-16 h-16 rounded-2xl bg-gold/15 text-gold flex items-center justify-center mx-auto mb-5">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gold mb-3">Affordable</h3>
+                    <p class="text-cream/85 text-sm sm:text-base leading-relaxed">
+                        Transparent, fair pricing tailored to your garden size with <strong class="text-white">100% Free Quotes</strong> and zero hidden surprises.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Community & Free Quotes Banner -->
+            <div class="bg-cream text-forest rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border-2 border-gold">
+                <div class="flex items-center gap-4 text-center md:text-left flex-col sm:flex-row">
+                    <div class="w-14 h-14 rounded-2xl bg-leafy text-white flex items-center justify-center shrink-0 shadow-md">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-serif text-xl sm:text-2xl font-bold text-forest">
+                            Proudly Servicing Local Communities Since 2027
+                        </h4>
+                        <p class="text-forest/80 text-sm sm:text-base mt-1">
+                            Request a no-obligation Free Quote today — once-off cleanups or flexible monthly maintenance plans available.
+                        </p>
+                    </div>
+                </div>
+                <a href="#quote" class="w-full md:w-auto text-center bg-forest hover:bg-forest-light text-gold font-bold px-6 py-3.5 rounded-2xl shadow-md transition shrink-0">
+                    Get Your Free Quote
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. INTERACTIVE BOOKING & FREE QUOTE REQUEST FORM
+    ====================================================================== -->
+    <section id="quote" class="py-16 sm:py-24 bg-cream-dark/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-leafy bg-leafy-pale px-3.5 py-1.5 rounded-full mb-3">
+                    Fast &amp; Free Estimate
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest mb-4">
+                    Book Your Clean Today — Free Quote Request
+                </h2>
+                <p class="text-forest/75 text-base sm:text-lg">
+                    Select the services your garden needs below to generate an instant request summary and send it straight to us on WhatsApp (<strong class="text-forest">067 195 0444</strong>).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left: Interactive Quote Form (7 cols) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-9 shadow-xl border border-forest/10">
+                    <form id="quote-form" class="space-y-6" novalidate>
+                        <!-- Inline Validation Alert Box (Replaces browser alert()) -->
+                        <div id="form-error-box" class="hidden rounded-2xl bg-red-50 border border-red-300 p-4 text-red-800 text-sm flex items-start gap-3">
+                            <svg class="w-5 h-5 text-red-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span id="form-error-text">Please complete the required fields below.</span>
+                        </div>
+
+                        <!-- Contact Details Row -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="client-name" class="block text-sm font-semibold text-forest mb-1.5">
+                                    Your Name <span class="text-red-600">*</span>
+                                </label>
+                                <input type="text" id="client-name" name="clientName" required placeholder="e.g. Thabo Mokoena"
+                                       class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-forest/20 text-forest placeholder-forest/40 focus:outline-none focus:ring-2 focus:ring-leafy focus:border-leafy transition">
+                            </div>
+
+                            <div>
+                                <label for="client-phone" class="block text-sm font-semibold text-forest mb-1.5">
+                                    Phone / WhatsApp Number <span class="text-red-600">*</span>
+                                </label>
+                                <input type="tel" id="client-phone" name="clientPhone" required placeholder="e.g. 082 123 4567"
+                                       class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-forest/20 text-forest placeholder-forest/40 focus:outline-none focus:ring-2 focus:ring-leafy focus:border-leafy transition">
+                            </div>
+                        </div>
+
+                        <!-- Area/Suburb & Preferred Date -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="client-area" class="block text-sm font-semibold text-forest mb-1.5">
+                                    Area / Suburb <span class="text-red-600">*</span>
+                                </label>
+                                <input type="text" id="client-area" name="clientArea" required placeholder="e.g. Kanyamazane / Nelspruit"
+                                       class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-forest/20 text-forest placeholder-forest/40 focus:outline-none focus:ring-2 focus:ring-leafy focus:border-leafy transition">
+                            </div>
+
+                            <div>
+                                <label for="preferred-date" class="block text-sm font-semibold text-forest mb-1.5">
+                                    Preferred Date
+                                </label>
+                                <input type="date" id="preferred-date" name="preferredDate"
+                                       class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-forest/20 text-forest focus:outline-none focus:ring-2 focus:ring-leafy focus:border-leafy transition">
+                            </div>
+                        </div>
+
+                        <!-- Property Size Selection -->
+                        <div>
+                            <label for="property-size" class="block text-sm font-semibold text-forest mb-1.5">
+                                Approximate Property / Garden Size
+                            </label>
+                            <select id="property-size" name="propertySize"
+                                    class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-forest/20 text-forest focus:outline-none focus:ring-2 focus:ring-leafy focus:border-leafy transition">
+                                <option value="Small Yard / Townhouse">Small Yard / Townhouse</option>
+                                <option value="Standard Residential Garden" selected>Standard Residential Garden</option>
+                                <option value="Large Property / Corner Stand">Large Property / Corner Stand</option>
+                                <option value="Complex / Commercial Grounds">Complex / Commercial Grounds</option>
+                            </select>
+                        </div>
+
+                        <!-- 6 Services Checkboxes -->
+                        <div>
+                            <span class="block text-sm font-semibold text-forest mb-2.5">
+                                Select Services Needed <span class="text-red-600">*</span>
+                            </span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="services-checkbox-group">
+                                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-forest/15 bg-cream/40 hover:bg-leafy-pale/50 cursor-pointer transition select-none">
+                                    <input type="checkbox" name="services" value="Leaf Raking & Removal" class="service-checkbox w-5 h-5 rounded text-leafy focus:ring-leafy">
+                                    <span class="text-sm font-medium text-forest">Leaf Raking &amp; Removal</span>
+                                </label>
+
+                                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-forest/15 bg-cream/40 hover:bg-leafy-pale/50 cursor-pointer transition select-none">
+                                    <input type="checkbox" name="services" value="Lawn Mowing & Edging" class="service-checkbox w-5 h-5 rounded text-leafy focus:ring-leafy">
+                                    <span class="text-sm font-medium text-forest">Lawn Mowing &amp; Edging</span>
+                                </label>
+
+                                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-forest/15 bg-cream/40 hover:bg-leafy-pale/50 cursor-pointer transition select-none">
+                                    <input type="checkbox" name="services" value="Weeding & Garden Bed Care" class="service-checkbox w-5 h-5 rounded text-leafy focus:ring-leafy">
+                                    <span class="text-sm font-medium text-forest">Weeding &amp; Garden Bed Care</span>
+                                </label>
+
+                                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-forest/15 bg-cream/40 hover:bg-leafy-pale/50 cursor-pointer transition select-none">
+                                    <input type="checkbox" name="services" value="Hedge Trimming & Pruning" class="service-checkbox w-5 h-5 rounded text-leafy focus:ring-leafy">
+                                    <span class="text-sm font-medium text-forest">Hedge Trimming &amp; Pruning</span>
+                                </label>
+
+                                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-forest/15 bg-cream/40 hover:bg-leafy-pale/50 cursor-pointer transition select-none">
+                                    <input type="checkbox" name="services" value="Green Waste Disposal" class="service-checkbox w-5 h-5 rounded text-leafy focus:ring-leafy">
+                                    <span class="text-sm font-medium text-forest">Green Waste Disposal</span>
+                                </label>
+
+                                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-forest/15 bg-cream/40 hover:bg-leafy-pale/50 cursor-pointer transition select-none">
+                                    <input type="checkbox" name="services" value="Yard Debris Clearance" class="service-checkbox w-5 h-5 rounded text-leafy focus:ring-leafy">
+                                    <span class="text-sm font-medium text-forest">Yard Debris Clearance</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Optional Notes -->
+                        <div>
+                            <label for="extra-notes" class="block text-sm font-semibold text-forest mb-1.5">
+                                Additional Notes (Optional)
+                            </label>
+                            <textarea id="extra-notes" rows="2" placeholder="Any overgrown areas, gate access info, or specific requests..."
+                                      class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-forest/20 text-forest placeholder-forest/40 focus:outline-none focus:ring-2 focus:ring-leafy focus:border-leafy transition"></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit"
+                                class="w-full bg-forest hover:bg-forest-light text-gold font-bold text-base py-4 px-6 rounded-2xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2.5 cursor-pointer">
+                            <span>Confirm &amp; Prepare Quote Request</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right: Instant Live Quote Summary & One-Click WhatsApp Card (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-forest text-cream rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-gold/40">
+                        <div class="flex items-center justify-between border-b border-cream/15 pb-4 mb-5">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest text-gold font-bold">Live Preview</span>
+                                <h3 class="font-serif text-2xl font-bold text-cream">Your Quote Summary</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-leafy/30 text-leafy-light text-xs font-semibold border border-leafy-light/30">
+                                Free Quote
+                            </span>
+                        </div>
+
+                        <!-- Dynamic Summary Content -->
+                        <div class="space-y-3.5 text-sm mb-6">
+                            <div class="flex justify-between gap-2 border-b border-cream/10 pb-2">
+                                <span class="text-cream/65">Name:</span>
+                                <span id="summary-name" class="font-semibold text-right text-cream">Not entered yet</span>
+                            </div>
+                            <div class="flex justify-between gap-2 border-b border-cream/10 pb-2">
+                                <span class="text-cream/65">Phone:</span>
+                                <span id="summary-phone" class="font-semibold text-right text-cream">Not entered yet</span>
+                            </div>
+                            <div class="flex justify-between gap-2 border-b border-cream/10 pb-2">
+                                <span class="text-cream/65">Area / Suburb:</span>
+                                <span id="summary-area" class="font-semibold text-right text-cream">Not entered yet</span>
+                            </div>
+                            <div class="flex justify-between gap-2 border-b border-cream/10 pb-2">
+                                <span class="text-cream/65">Preferred Date:</span>
+                                <span id="summary-date" class="font-semibold text-right text-cream">Flexible / ASAP</span>
+                            </div>
+                            <div class="flex justify-between gap-2 border-b border-cream/10 pb-2">
+                                <span class="text-cream/65">Property Size:</span>
+                                <span id="summary-size" class="font-semibold text-right text-gold">Standard Residential Garden</span>
+                            </div>
+                            <div class="pt-1">
+                                <span class="text-cream/65 block mb-2">Selected Services:</span>
+                                <ul id="summary-services" class="space-y-1.5 text-cream/90">
+                                    <li class="italic text-cream/50 text-xs">Tick one or more services on the left...</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- One-Click Send Quote Request via WhatsApp Button -->
+                        <a id="whatsapp-send-btn"
+                           href="https://wa.me/27671950444?text=Hello%20FreshField%20Grounds!%20I%20would%20like%20to%20request%20a%20free%20quote."
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="w-full bg-leafy hover:bg-leafy-light text-white font-bold text-base py-4 px-5 rounded-2xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2.5 text-center">
+                            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                            </svg>
+                            <span>Send Quote Request via WhatsApp</span>
+                        </a>
+
+                        <!-- On-Page Confirmation State (Shown upon form submission) -->
+                        <div id="confirmation-banner" class="hidden mt-5 rounded-2xl bg-leafy/25 border border-leafy-light p-4 text-cream">
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-leafy text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✓</span>
+                                <div>
+                                    <p class="font-bold text-sm text-gold">Quote Request Ready!</p>
+                                    <p class="text-xs text-cream/90 mt-1 leading-relaxed">
+                                        Your details have been compiled above. Click the green <strong>Send Quote Request via WhatsApp</strong> button to dispatch it directly to <strong>067 195 0444</strong>, or copy your summary below.
+                                    </p>
+                                    <button type="button" id="copy-summary-btn"
+                                            class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold bg-cream text-forest px-3 py-1.5 rounded-lg hover:bg-gold transition">
+                                        <span>Copy Quote Text</span>
+                                    </button>
+                                    <span id="copy-feedback" class="hidden text-xs text-gold ml-2 font-medium">Copied!</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Call Alternative Card -->
+                    <div class="bg-white rounded-3xl p-6 border border-forest/10 shadow-md flex items-center justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-leafy">Prefer a Quick Phone Call?</p>
+                            <p class="text-forest font-bold text-lg mt-0.5">Call 067 195 0444</p>
+                            <p class="text-forest/70 text-xs">Free quotes &amp; same-week bookings available</p>
+                        </div>
+                        <a href="tel:0671950444"
+                           class="p-3.5 rounded-2xl bg-forest text-gold hover:bg-forest-light transition shrink-0"
+                           aria-label="Call 067 195 0444">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. CLEAN FOOTER
+    ====================================================================== -->
+    <footer class="bg-forest-dark text-cream border-t-4 border-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-cream/15">
+                <!-- Brand & Tagline -->
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <svg class="w-7 h-7 text-gold" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+                        </svg>
+                        <span class="font-serif text-2xl font-bold text-cream">FreshField Grounds</span>
+                    </div>
+                    <p class="font-serif italic text-gold text-base mb-3">
+                        "We Bring Your Garden Back to Life!"
+                    </p>
+                    <p class="text-cream/70 text-sm leading-relaxed">
+                        Reliable | Professional | Affordable garden cleaning and maintenance for homes, townhouses, and local properties.
+                    </p>
+                </div>
+
+                <!-- Business Hours -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-gold mb-4">Business Hours</h4>
+                    <ul class="space-y-2 text-sm text-cream/80">
+                        <li class="flex justify-between max-w-xs">
+                            <span>Monday – Friday:</span>
+                            <span class="font-semibold text-cream">07:30 – 17:30</span>
+                        </li>
+                        <li class="flex justify-between max-w-xs">
+                            <span>Saturday:</span>
+                            <span class="font-semibold text-cream">08:00 – 15:00</span>
+                        </li>
+                        <li class="flex justify-between max-w-xs">
+                            <span>Sunday &amp; Public Holidays:</span>
+                            <span class="text-gold">By Appointment</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Direct Contact -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-gold mb-4">Call or WhatsApp Us</h4>
+                    <a href="https://wa.me/27671950444"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-3 text-2xl font-extrabold text-cream hover:text-gold transition mb-3">
+                        <svg class="w-6 h-6 text-leafy-light fill-current" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                        </svg>
+                        <span>067 195 0444</span>
+                    </a>
+                    <p class="text-sm text-cream/75">
+                        Free Quotes! Message us anytime with photos of your garden for a fast estimate.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bottom Strip matching Flyer Footer -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-cream/80">
+                <div class="flex items-center gap-2 font-semibold tracking-wider uppercase text-gold">
+                    <span>🌿</span>
+                    <span>Servicing Local Communities Since 2027</span>
+                    <span>🌿</span>
+                </div>
+                <p>&copy; <span id="current-year">2027</span> FreshField Grounds. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT: Interactive Mobile Menu, Live Quote Builder & WhatsApp Link
+    ====================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !isHidden);
+                iconOpen.classList.toggle('hidden', isHidden);
+                iconClose.classList.toggle('hidden', !isHidden);
+                mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMobileMenu();
+                    }
+                });
+            });
+
+            // 2. Set Minimum Date on Preferred Date Picker to Today
+            const dateInput = document.getElementById('preferred-date');
+            if (dateInput) {
+                const todayISO = new Date().toISOString().split('T')[0];
+                dateInput.setAttribute('min', todayISO);
+            }
+
+            // 3. Live Quote Summary & WhatsApp Prefill Builder
+            const quoteForm = document.getElementById('quote-form');
+            const nameInput = document.getElementById('client-name');
+            const phoneInput = document.getElementById('client-phone');
+            const areaInput = document.getElementById('client-area');
+            const sizeInput = document.getElementById('property-size');
+            const notesInput = document.getElementById('extra-notes');
+            const serviceCheckboxes = document.querySelectorAll('.service-checkbox');
+
+            // Summary Elements
+            const summaryName = document.getElementById('summary-name');
+            const summaryPhone = document.getElementById('summary-phone');
+            const summaryArea = document.getElementById('summary-area');
+            const summaryDate = document.getElementById('summary-date');
+            const summarySize = document.getElementById('summary-size');
+            const summaryServices = document.getElementById('summary-services');
+            const whatsappSendBtn = document.getElementById('whatsapp-send-btn');
+
+            // Validation & Confirmation Elements
+            const errorBox = document.getElementById('form-error-box');
+            const errorText = document.getElementById('form-error-text');
+            const confirmationBanner = document.getElementById('confirmation-banner');
+            const copySummaryBtn = document.getElementById('copy-summary-btn');
+            const copyFeedback = document.getElementById('copy-feedback');
+
+            let latestFormattedMessage = '';
+
+            function updateQuoteSummary() {
+                const nameVal = nameInput.value.trim();
+                const phoneVal = phoneInput.value.trim();
+                const areaVal = areaInput.value.trim();
+                const dateVal = dateInput.value;
+                const sizeVal = sizeInput.value;
+                const notesVal = notesInput.value.trim();
+
+                const selectedServices = Array.from(serviceCheckboxes)
+                    .filter(cb => cb.checked)
+                    .map(cb => cb.value);
+
+                // Update Live Preview Card
+                summaryName.textContent = nameVal || 'Not entered yet';
+                summaryPhone.textContent = phoneVal || 'Not entered yet';
+                summaryArea.textContent = areaVal || 'Not entered yet';
+                summaryDate.textContent = dateVal || 'Flexible / ASAP';
+                summarySize.textContent = sizeVal;
+
+                summaryServices.innerHTML = '';
+                if (selectedServices.length === 0) {
+                    const emptyLi = document.createElement('li');
+                    emptyLi.className = 'italic text-cream/50 text-xs';
+                    emptyLi.textContent = 'Tick one or more services on the left...';
+                    summaryServices.appendChild(emptyLi);
+                } else {
+                    selectedServices.forEach(srv => {
+                        const li = document.createElement('li');
+                        li.className = 'flex items-center gap-2 text-xs sm:text-sm font-medium text-cream';
+                        li.innerHTML = `<span class="text-gold">✔</span> <span>${srv}</span>`;
+                        summaryServices.appendChild(li);
+                    });
+                }
+
+                // Construct Pre-Filled WhatsApp Message for 067 195 0444 (27671950444)
+                const servicesListText = selectedServices.length > 0
+                    ? selectedServices.map(s => `• ${s}`).join('\n')
+                    : '• General Garden Cleaning & Maintenance';
+
+                latestFormattedMessage = [
+                    `Hello FreshField Grounds! 🌿`,
+                    `I would like to request a *Free Quote*:`,
+                    ``,
+                    `*Name:* ${nameVal || 'Not specified'}`,
+                    `*Phone:* ${phoneVal || 'Not specified'}`,
+                    `*Area/Suburb:* ${areaVal || 'Not specified'}`,
+                    `*Property Size:* ${sizeVal}`,
+                    `*Preferred Date:* ${dateVal || 'Flexible / ASAP'}`,
+                    ``,
+                    `*Services Needed:*`,
+                    servicesListText,
+                    notesVal ? `\n*Notes:* ${notesVal}` : ''
+                ].filter(Boolean).join('\n');
+
+                const encodedMsg = encodeURIComponent(latestFormattedMessage);
+                whatsappSendBtn.href = `https://wa.me/27671950444?text=${encodedMsg}`;
+            }
+
+            // Attach input listeners for real-time updates
+            [nameInput, phoneInput, areaInput, dateInput, sizeInput, notesInput].forEach(el => {
+                el.addEventListener('input', updateQuoteSummary);
+                el.addEventListener('change', updateQuoteSummary);
+            });
+            serviceCheckboxes.forEach(cb => cb.addEventListener('change', updateQuoteSummary));
+
+            // Initialize summary on load
+            updateQuoteSummary();
+
+            // Form Submit Handler (On-page validation + confirmation state)
+            quoteForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                updateQuoteSummary();
+
+                const nameVal = nameInput.value.trim();
+                const phoneVal = phoneInput.value.trim();
+                const areaVal = areaInput.value.trim();
+                const selectedCount = Array.from(serviceCheckboxes).filter(cb => cb.checked).length;
+
+                if (!nameVal || !phoneVal || !areaVal) {
+                    errorText.textContent = 'Please enter your Name, Phone Number, and Area/Suburb so we can prepare your quote.';
+                    errorBox.classList.remove('hidden');
+                    confirmationBanner.classList.add('hidden');
+                    errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+
+                if (selectedCount === 0) {
+                    errorText.textContent = 'Please tick at least one garden service you need assistance with.';
+                    errorBox.classList.remove('hidden');
+                    confirmationBanner.classList.add('hidden');
+                    errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+
+                // Clear error and display on-page confirmation state
+                errorBox.classList.add('hidden');
+                confirmationBanner.classList.remove('hidden');
+                confirmationBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+
+            // Copy Quote Text fallback using document.execCommand('copy')
+            copySummaryBtn.addEventListener('click', () => {
+                try {
+                    const tempTextArea = document.createElement('textarea');
+                    tempTextArea.value = latestFormattedMessage;
+                    tempTextArea.style.position = 'fixed';
+                    tempTextArea.style.opacity = '0';
+                    document.body.appendChild(tempTextArea);
+                    tempTextArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempTextArea);
+
+                    copyFeedback.classList.remove('hidden');
+                    setTimeout(() => copyFeedback.classList.add('hidden'), 2500);
+                } catch (err) {
+                    console.error('Copy failed', err);
+                }
+            });
+
+            // Global helper so clicking "Include in quote" on any Service Card checks that service & scrolls to form
+            window.selectServiceAndScroll = function(serviceName) {
+                serviceCheckboxes.forEach(cb => {
+                    if (cb.value === serviceName) {
+                        cb.checked = true;
+                    }
+                });
+                updateQuoteSummary();
+                const quoteSection = document.getElementById('quote');
+                if (quoteSection) {
+                    quoteSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            };
+        });
+    </script>
+</body>
+</html>
